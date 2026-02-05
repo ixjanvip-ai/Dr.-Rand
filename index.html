@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To Dr. Rand ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #e0f2f1, #fce4ec);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+  }
+
+  .heart {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 20px;
+    top: -20px;
+    animation: fall linear forwards;
+    z-index: -1;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(360deg); }
+  }
+
+  .container {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    z-index: 10;
+    width: 85%;
+    max-width: 400px;
+  }
+
+  h1 {
+    color: #2e7d32;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+
+  .buttons-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    height: 100px; /* مساحة محددة للأزرار */
+  }
+
+  button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  #yesBtn {
+    background: #4caf50;
+    color: white;
+    z-index: 1000;
+    position: relative;
+  }
+
+  #noBtn {
+    background: #e91e63;
+    color: white;
+    position: relative; /* يبدأ بجانب الزر الآخر */
+    z-index: 999;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="card">
+  <h1>You are the best doctor ever, Rand. 🩺❤️</h1>
+  <div class="buttons-wrapper">
+    <button id="yesBtn">I know! 😊</button>
+    <button id="noBtn">No, I'm not</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+let yesSize = 16;
+
+// تأثير القلوب
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML = '❤️';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+// وظيفة الهروب الذكي داخل حدود الشاشة
+function escape() {
+  // تحويل الوضع إلى absolute عند أول محاولة لمس فقط
+  if (noBtn.style.position !== "absolute") {
+    noBtn.style.position = "absolute";
+  }
+
+  const padding = 50; // هامش أمان ليبقى الزر بعيداً عن الحواف
+  
+  // حساب أقصى عرض وطول مسموح بهما
+  const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+  const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+  // توليد إحداثيات عشوائية ضمن الحدود
+  const x = Math.max(padding, Math.floor(Math.random() * maxX));
+  const y = Math.max(padding, Math.floor(Math.random() * maxY));
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  // تكبير زر نعم
+  yesSize += 5;
+  yesBtn.style.fontSize = yesSize + "px";
+  yesBtn.style.padding = (yesSize/1.2) + "px " + (yesSize * 1.5) + "px";
+}
+
+// التفاعل مع الماوس واللمس
+noBtn.addEventListener("mouseover", escape);
+noBtn.addEventListener("touchstart", (e) => { 
+  e.preventDefault(); 
+  escape(); 
+});
+
+// عند الضغط على Yes
+yesBtn.addEventListener("click", () => {
+  document.getElementById("card").innerHTML = `
+    <h1 style="font-size: 40px;">🩺✨👩‍⚕️</h1>
+    <h1 style="color:#c9184a;">We all agree!</h1>
+    <p style="font-size:20px; color: #444;">Keep shining, Dr. Rand! 🌟</p>
+  `;
+});
+</script>
+
+</body>
+</html>
